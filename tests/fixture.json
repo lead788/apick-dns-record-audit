@@ -1,0 +1,36 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "example.com"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/nslookup": {
+      "result": [
+        "203.0.113.10",
+        "203.0.113.11"
+      ],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "IP": "203.0.113.10, 203.0.113.11",
+    "IP 개수": 2
+  },
+  "expectedRows": [
+    {
+      "입력값": "example.com",
+      "IP": "203.0.113.10, 203.0.113.11",
+      "IP 개수": 2,
+      "처리상태": "완료",
+      "변동": "최초 기록"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/nslookup"
+  ],
+  "expectedFirstParams": {
+    "domain": "example.com"
+  }
+}

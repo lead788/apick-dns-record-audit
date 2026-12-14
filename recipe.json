@@ -1,0 +1,51 @@
+{
+  "id": "apick-dns-record-audit",
+  "bin": "dns-record-audit",
+  "title": "도메인 DNS 조회 감사",
+  "description": "도메인 목록의 IP 확인 결과를 정리하고 지난 실행과 달라진 도메인을 알려 줍니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "domain"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/nslookup",
+      "params": {
+        "domain": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "IP",
+      "path": [
+        "result"
+      ],
+      "fmt": "join:, "
+    },
+    {
+      "name": "IP 개수",
+      "path": [
+        "result"
+      ],
+      "fmt": "count"
+    }
+  ],
+  "summary": [
+    {
+      "type": "changed",
+      "title": "변경된 도메인"
+    }
+  ],
+  "watch": {
+    "key": [
+      "입력값"
+    ],
+    "fields": [
+      "IP"
+    ]
+  }
+}
